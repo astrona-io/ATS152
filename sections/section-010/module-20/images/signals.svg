@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">How a process reacts to SIGTERM, SIGKILL and SIGHUP</title>
+  <desc id="desc">Three rows. kill sends SIGTERM to the program, which can clean up and exit, or catch it and keep running. kill -KILL sends SIGKILL; the kernel ends the process at once and the program never sees it. kill -HUP sends SIGHUP; a service that catches it reloads its settings and keeps running with the same PID.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    .line { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5b6472"/></marker></defs>
+  <rect class="box" x="20" y="24" width="190" height="64" rx="8"/>
+  <text class="code strong" x="115" y="50" text-anchor="middle">kill &lt;PID&gt;</text>
+  <text x="115" y="72" text-anchor="middle">SIGTERM (15)</text>
+  <path class="line" d="M210 56 H290"/>
+  <rect class="ok" x="290" y="24" width="250" height="64" rx="8"/>
+  <text x="415" y="50" text-anchor="middle">program cleans up</text>
+  <text x="415" y="72" text-anchor="middle">and exits: Terminated</text>
+  <rect class="ask" x="560" y="24" width="240" height="64" rx="8"/>
+  <text x="680" y="50" text-anchor="middle">or catches it</text>
+  <text x="680" y="72" text-anchor="middle">and keeps running</text>
+  <rect class="box" x="20" y="120" width="190" height="64" rx="8"/>
+  <text class="code strong" x="115" y="146" text-anchor="middle">kill -KILL &lt;PID&gt;</text>
+  <text x="115" y="168" text-anchor="middle">SIGKILL (9)</text>
+  <path class="line" d="M210 152 H290"/>
+  <rect class="bad" x="290" y="120" width="510" height="64" rx="8"/>
+  <text x="545" y="146" text-anchor="middle">the kernel ends the process at once: Killed</text>
+  <text x="545" y="168" text-anchor="middle">the program cannot catch it and cannot clean up</text>
+  <rect class="box" x="20" y="216" width="190" height="64" rx="8"/>
+  <text class="code strong" x="115" y="242" text-anchor="middle">kill -HUP &lt;PID&gt;</text>
+  <text x="115" y="264" text-anchor="middle">SIGHUP (1)</text>
+  <path class="line" d="M210 248 H290"/>
+  <rect class="ok" x="290" y="216" width="510" height="64" rx="8"/>
+  <text x="545" y="242" text-anchor="middle">a service that catches it reads its settings again</text>
+  <text x="545" y="264" text-anchor="middle">and keeps running with the same PID</text>
+  <text class="label" x="20" y="302">Ctrl+C sends SIGINT (2) to the program in front of the terminal.</text>
+</svg>

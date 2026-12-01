@@ -1,0 +1,366 @@
+# Final domain quiz for ATS152. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats152-final
+course_id: ATS152
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats152-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the parent of a process.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-process-is.md
+  prompt: In `ps -f`, the line of `ps -f` shows `PPID` 107, and PID 107 is `bash`. What does that tell you?
+  options:
+  - id: a
+    text: '`bash` started `ps -f`; it is the parent'
+    explanation: Correct. Every command you type is a child of your shell.
+  - id: b
+    text: '`ps -f` started `bash`'
+    explanation: The PPID points to the parent, not the child.
+  - id: c
+    text: Both have used 107 seconds of CPU
+    explanation: PPID is a process ID, not a time.
+  - id: d
+    text: '`ps -f` runs as user 107'
+    explanation: The user is in the UID column.
+  correct_option: a
+  explanation: PPID is the PID of the process that started this one.
+- id: ats152-final-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the load average.
+  source_readings:
+  - sections/section-010/module-10/course-020-watch-processes-with-top.md
+  prompt: 'A machine has 2 CPU cores and `uptime` shows `load average: 1.90, 1.95, 2.00`. What does that mean?'
+  options:
+  - id: a
+    text: The machine is idle
+    explanation: Idle would be near 0.
+  - id: b
+    text: Two processes use all the memory
+    explanation: Load average is about the CPU, not memory.
+  - id: c
+    text: The machine has been up for 2 days
+    explanation: The uptime is a separate part of the line.
+  - id: d
+    text: The CPU has been almost fully busy for the last 15 minutes
+    explanation: Correct. A load near the number of cores means the CPU is fully used.
+  correct_option: d
+  explanation: Compare the load average with `nproc`.
+- id: ats152-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the busiest process.
+  source_readings:
+  - sections/section-010/module-10/course-020-watch-processes-with-top.md
+  prompt: Which column of `top` do you read to find the process that uses the most CPU right now?
+  options:
+  - id: a
+    text: '`TIME+`'
+    explanation: This is the CPU time since the process started, not the use right now.
+  - id: b
+    text: '`%CPU`'
+    explanation: Correct. `top` sorts by it by default.
+  - id: c
+    text: '`PR`'
+    explanation: This is the scheduling priority.
+  - id: d
+    text: '`RES`'
+    explanation: This is the memory in use.
+  correct_option: b
+  explanation: '`%CPU` is the share of one core used over the last update.'
+- id: ats152-final-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a process state.
+  source_readings:
+  - sections/section-010/module-10/course-020-watch-processes-with-top.md
+  prompt: In the `S` column of `top`, most processes show `S`. What does that mean?
+  options:
+  - id: a
+    text: Stopped by a signal
+    explanation: Stopped is `T`.
+  - id: b
+    text: 'Sleeping: waiting for something, such as time or input'
+    explanation: Correct.
+  - id: c
+    text: Started by systemd
+    explanation: The state does not say who started a process.
+  - id: d
+    text: Using the CPU now
+    explanation: Running is `R`.
+  correct_option: b
+  explanation: '`R` is running, `S` is sleeping.'
+- id: ats152-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know the number of SIGKILL.
+  source_readings:
+  - sections/section-010/module-20/course-010-signals-and-kill.md
+  prompt: Which command sends the signal that a program cannot catch?
+  options:
+  - id: a
+    text: '`kill -15 <PID>`'
+    explanation: 15 is SIGTERM, which a program can catch.
+  - id: b
+    text: '`kill -1 <PID>`'
+    explanation: 1 is SIGHUP.
+  - id: c
+    text: '`kill -2 <PID>`'
+    explanation: 2 is SIGINT, what Ctrl+C sends.
+  - id: d
+    text: '`kill -9 <PID>`'
+    explanation: Correct. 9 is SIGKILL.
+  correct_option: d
+  explanation: SIGKILL (9) and SIGSTOP cannot be caught or ignored.
+- id: ats152-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose the gentlest signal that works.
+  source_readings:
+  - sections/section-010/module-20/course-010-signals-and-kill.md
+  - sections/section-010/module-20/course-020-find-and-signal-by-name.md
+  prompt: '`kill <PID>` did not stop a process; the journal says it ignored SIGTERM. What do you send next?'
+  options:
+  - id: a
+    text: SIGKILL, with `kill -KILL <PID>`
+    explanation: Correct. The kernel stops the process without asking it.
+  - id: b
+    text: SIGTERM again, with `kill -15 <PID>`
+    explanation: It already ignores SIGTERM.
+  - id: c
+    text: SIGHUP, with `kill -HUP <PID>`
+    explanation: SIGHUP usually means reload, not stop.
+  - id: d
+    text: Nothing; a process that ignores SIGTERM cannot be stopped
+    explanation: SIGKILL always stops it.
+  correct_option: a
+  explanation: Ask with SIGTERM first; force with SIGKILL when the process does not listen.
+- id: ats152-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find processes by name.
+  source_readings:
+  - sections/section-010/module-20/course-020-find-and-signal-by-name.md
+  prompt: Which command prints the PID and the full command line of every process whose command line contains `sleep 30`?
+  options:
+  - id: a
+    text: '`pgrep "sleep 30"`'
+    explanation: Without `-f`, pgrep matches only the process name, which has no space.
+  - id: b
+    text: '`pkill -f "sleep 30"`'
+    explanation: This sends SIGTERM instead of printing.
+  - id: c
+    text: '`pgrep -a -f "sleep 30"`'
+    explanation: Correct. `-f` matches the full command line and `-a` prints it.
+  - id: d
+    text: '`kill -l "sleep 30"`'
+    explanation: '`kill -l` lists signal names.'
+  correct_option: c
+  explanation: '`pgrep -f` matches the full command line; `-a` shows it.'
+- id: ats152-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Reload a process without stopping it.
+  source_readings:
+  - sections/section-010/module-20/course-020-find-and-signal-by-name.md
+  prompt: A program reads its settings again on SIGHUP. Which command makes the running process with PID 4120 reload?
+  options:
+  - id: a
+    text: '`kill 4120`'
+    explanation: This sends SIGTERM, which stops it.
+  - id: b
+    text: '`kill -KILL 4120`'
+    explanation: This stops it at once.
+  - id: c
+    text: '`kill -HUP 4120`'
+    explanation: Correct. The PID stays the same.
+  - id: d
+    text: '`pkill -x 4120`'
+    explanation: '`pkill` matches names, not PIDs.'
+  correct_option: c
+  explanation: SIGHUP is the usual reload signal for programs that run in the background.
+- id: ats152-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell active from enabled.
+  source_readings:
+  - sections/section-010/module-30/course-010-units-and-systemctl-status.md
+  prompt: A service is enabled but inactive. What is true?
+  options:
+  - id: a
+    text: It does not run now, but systemd starts it at the next boot
+    explanation: Correct.
+  - id: b
+    text: It runs now and after every boot
+    explanation: That is active and enabled.
+  - id: c
+    text: It runs now but is gone after a reboot
+    explanation: That is active and disabled.
+  - id: d
+    text: Its unit file is missing
+    explanation: systemctl could not say enabled without a unit file.
+  correct_option: a
+  explanation: Active is about now; enabled is about boot.
+- id: ats152-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the unit file path.
+  source_readings:
+  - sections/section-010/module-30/course-010-units-and-systemctl-status.md
+  prompt: '`systemctl status nginx` shows `Loaded: loaded (/usr/lib/systemd/system/nginx.service; disabled; ...)`. What does `/usr/lib/systemd/system/` tell you?'
+  options:
+  - id: a
+    text: nginx runs as `root`
+    explanation: The path says nothing about the user.
+  - id: b
+    text: nginx is enabled
+    explanation: The same line says disabled.
+  - id: c
+    text: The unit file is a copy made by `enable`
+    explanation: enable makes a link, not a copy, and in `/etc`.
+  - id: d
+    text: The unit file came with the nginx package
+    explanation: Correct. Your own units go in `/etc/systemd/system/`.
+  correct_option: d
+  explanation: Packages install unit files in `/usr/lib/systemd/system/`.
+- id: ats152-final-q11
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Start and enable in one step.
+  source_readings:
+  - sections/section-010/module-30/course-020-start-stop-and-enable-services.md
+  prompt: A new web server must run now and after every reboot. Which single command does both?
+  options:
+  - id: a
+    text: '`sudo systemctl start --boot nginx`'
+    explanation: There is no `--boot` option.
+  - id: b
+    text: '`sudo systemctl enable --now nginx`'
+    explanation: Correct.
+  - id: c
+    text: '`sudo systemctl restart nginx`'
+    explanation: This does not change the boot setting.
+  - id: d
+    text: '`sudo systemctl daemon-reload nginx`'
+    explanation: This reads unit files again; it does not take a service name.
+  correct_option: b
+  explanation: '`enable --now` enables and starts.'
+- id: ats152-final-q12
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know why enable needs WantedBy.
+  source_readings:
+  - sections/section-010/module-30/course-020-start-stop-and-enable-services.md
+  prompt: What makes `systemctl enable` create its link in `multi-user.target.wants`?
+  options:
+  - id: a
+    text: The line `ExecStart=` in the `[Service]` section
+    explanation: This sets the program to run.
+  - id: b
+    text: The line `WantedBy=multi-user.target` in the `[Install]` section
+    explanation: Correct.
+  - id: c
+    text: 'The `preset: enabled` text in `systemctl status`'
+    explanation: The preset is only a default for new packages.
+  - id: d
+    text: The `--now` option
+    explanation: '`--now` adds a start; it does not choose the folder.'
+  correct_option: b
+  explanation: enable reads `[Install]` and links the unit into the wants folder of the target.
+- id: ats152-final-q13
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a system service log.
+  source_readings:
+  - sections/section-010/module-40/course-010-read-the-journal.md
+  prompt: Why does `journalctl -u nginx` as `student` print `-- No entries --` while `sudo journalctl -u nginx` prints lines?
+  options:
+  - id: a
+    text: nginx writes its log only when `sudo` is used
+    explanation: nginx writes the same lines either way.
+  - id: b
+    text: The journal is empty until the next boot
+    explanation: The `sudo` command shows it is not empty.
+  - id: c
+    text: '`-u` only works with `sudo`'
+    explanation: '`-u` works for any user, on the lines they may read.'
+  - id: d
+    text: '`student` is not in `adm` or `systemd-journal`, so it sees only its own lines'
+    explanation: Correct.
+  correct_option: d
+  explanation: Reading other users' and system lines needs `sudo` or one of those groups.
+- id: ats152-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Follow a log live.
+  source_readings:
+  - sections/section-010/module-40/course-010-read-the-journal.md
+  prompt: You want to watch the lines of `orbit-sync` appear while you restart it in another terminal. Which command?
+  options:
+  - id: a
+    text: '`sudo journalctl -u orbit-sync -f`'
+    explanation: Correct. Ctrl+C stops following.
+  - id: b
+    text: '`sudo journalctl -u orbit-sync -n 10`'
+    explanation: This prints the last ten lines and ends.
+  - id: c
+    text: '`sudo journalctl -u orbit-sync -b`'
+    explanation: This prints this boot's lines and ends.
+  - id: d
+    text: '`sudo journalctl -u orbit-sync -e`'
+    explanation: This opens the pager at the end, without following.
+  correct_option: a
+  explanation: '`-f` follows the journal like `tail -f`.'
+- id: ats152-final-q15
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Use daemon-reload.
+  source_readings:
+  - sections/section-010/module-40/course-020-troubleshoot-a-failing-service.md
+  prompt: After you edit `/etc/systemd/system/telemetry-api.service`, `systemctl status` warns that the file `changed on disk`. What do you run?
+  options:
+  - id: a
+    text: '`sudo systemctl reload telemetry-api`'
+    explanation: This asks the service to read its own settings, not the unit file.
+  - id: b
+    text: '`sudo systemctl reset-failed telemetry-api`'
+    explanation: This clears the failed state only.
+  - id: c
+    text: '`sudo systemctl daemon-reload`'
+    explanation: Correct. systemd then uses the new version.
+  - id: d
+    text: '`sudo journalctl --rotate`'
+    explanation: This starts a new journal file.
+  correct_option: c
+  explanation: '`daemon-reload` makes systemd read every unit file again.'
+- id: ats152-final-q16
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose a restart policy.
+  source_readings:
+  - sections/section-010/module-40/course-020-troubleshoot-a-failing-service.md
+  prompt: A service should start again when it crashes, but stay stopped after `systemctl stop`. Which setting fits?
+  options:
+  - id: a
+    text: '`Restart=no`'
+    explanation: This never restarts the service.
+  - id: b
+    text: '`WantedBy=multi-user.target`'
+    explanation: This is about boot, not crashes.
+  - id: c
+    text: '`Restart=on-failure`'
+    explanation: Correct. A clean stop or `systemctl stop` does not trigger it.
+  - id: d
+    text: '`ExecReload=/bin/kill -HUP $MAINPID`'
+    explanation: This sets how the service reloads.
+  correct_option: c
+  explanation: '`Restart=on-failure` restarts after an error exit or a crash signal.'

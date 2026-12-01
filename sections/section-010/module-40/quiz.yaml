@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 40. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats152-010-04
+course_id: ATS152
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Logs With journalctl
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats152-010-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the log lines of one service.
+  source_readings:
+  - sections/section-010/module-40/course-010-read-the-journal.md
+  prompt: Which command shows every journal line of the system service `orbit-sync`?
+  options:
+  - id: a
+    text: '`sudo journalctl -u orbit-sync`'
+    explanation: Correct. `-u` picks the unit, and `sudo` lets you read system lines.
+  - id: b
+    text: '`journalctl orbit-sync`'
+    explanation: Without `-u`, journalctl does not read the word as a unit name.
+  - id: c
+    text: '`systemctl is-failed orbit-sync`'
+    explanation: This prints one word, not log lines.
+  - id: d
+    text: '`cat /var/log/orbit-sync.log`'
+    explanation: The service writes to the journal, not to this file.
+  correct_option: a
+  explanation: '`journalctl -u <unit>` filters the journal by unit.'
+- id: ats152-010-04-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the No entries message.
+  source_readings:
+  - sections/section-010/module-40/course-010-read-the-journal.md
+  prompt: As `student`, `journalctl -u orbit-sync` prints `-- No entries --`, but `sudo journalctl -u orbit-sync` prints four lines. Why?
+  options:
+  - id: a
+    text: The lines were deleted between the two commands
+    explanation: Nothing deleted them.
+  - id: b
+    text: '`sudo` makes the service write more lines'
+    explanation: Reading changes nothing.
+  - id: c
+    text: '`student` may only read their own lines; system lines need `sudo` or the group `adm`'
+    explanation: Correct. The hint above the output says so.
+  - id: d
+    text: '`journalctl` needs `--no-pager` as `student`'
+    explanation: '`--no-pager` only changes how the output is shown.'
+  correct_option: c
+  explanation: Members of `adm` and `systemd-journal` may read all lines; other users need `sudo`.
+- id: ats152-010-04-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose a priority filter.
+  source_readings:
+  - sections/section-010/module-40/course-010-read-the-journal.md
+  prompt: 'A service prints `config error: missing key` with `echo` and exits. Why might `sudo journalctl -u <name> -p err` not show that line?'
+  options:
+  - id: a
+    text: '`-p err` only works with `-b`'
+    explanation: '`-p` works on its own.'
+  - id: b
+    text: The line is too short
+    explanation: Length does not matter.
+  - id: c
+    text: Plain output from a service gets the priority `info`
+    explanation: Correct. Only programs that set a priority reach `err`.
+  - id: d
+    text: '`-p err` shows only kernel lines'
+    explanation: It shows every source with that priority or worse.
+  correct_option: c
+  explanation: Text printed to standard output or error is stored as `info` unless the program sets a priority.
+- id: ats152-010-04-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Limit the journal to a time range.
+  source_readings:
+  - sections/section-010/module-40/course-010-read-the-journal.md
+  prompt: Which option shows only lines from the current boot?
+  options:
+  - id: a
+    text: '`-b`'
+    explanation: Correct. `-b -1` is the boot before.
+  - id: b
+    text: '`-n`'
+    explanation: '`-n` limits the number of lines.'
+  - id: c
+    text: '`-f`'
+    explanation: '`-f` follows new lines.'
+  - id: d
+    text: '`-e`'
+    explanation: '`-e` jumps to the end in the pager.'
+  correct_option: a
+  explanation: '`-b` (boot) limits the output to one boot.'
+- id: ats152-010-04-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find failed services.
+  source_readings:
+  - sections/section-010/module-40/course-020-troubleshoot-a-failing-service.md
+  prompt: Which command lists every unit that systemd marked as failed?
+  options:
+  - id: a
+    text: '`systemctl list-unit-files`'
+    explanation: This lists unit files and whether they are enabled.
+  - id: b
+    text: '`journalctl -p err`'
+    explanation: This shows error lines, not the state of units.
+  - id: c
+    text: '`systemctl is-enabled --all`'
+    explanation: '`is-enabled` is about boot, not failures.'
+  - id: d
+    text: '`systemctl --failed`'
+    explanation: Correct.
+  correct_option: d
+  explanation: '`systemctl --failed` lists units in the state `failed`.'
+- id: ats152-010-04-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the right journal line.
+  source_readings:
+  - sections/section-010/module-40/course-020-troubleshoot-a-failing-service.md
+  prompt: The journal shows a line from the service, `cannot read /etc/orbit-sync.conf`, and then `Failed with result 'exit-code'` from systemd. Which line tells you what to fix?
+  options:
+  - id: a
+    text: 'The systemd line: the exit code must be changed'
+    explanation: The exit code is the result, not the cause.
+  - id: b
+    text: 'The line from the service: the settings file cannot be read'
+    explanation: Correct. The systemd line only says that the program stopped with an error.
+  - id: c
+    text: Neither; restart the service until it works
+    explanation: A restart does not fix a missing file.
+  - id: d
+    text: Both say the unit file is broken
+    explanation: The unit file loaded fine.
+  correct_option: b
+  explanation: The program reports its own reason just before systemd reports the failure.
+- id: ats152-010-04-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Load a changed unit file.
+  source_readings:
+  - sections/section-010/module-40/course-020-troubleshoot-a-failing-service.md
+  prompt: You added `Restart=on-failure` to a unit file, but `systemctl show -p Restart` still prints `Restart=no`. What is missing?
+  options:
+  - id: a
+    text: '`sudo systemctl enable <name>`'
+    explanation: enable changes the boot setting, not the loaded unit.
+  - id: b
+    text: '`sudo systemctl daemon-reload`'
+    explanation: Correct. systemd keeps the old version in memory until it reads the files again.
+  - id: c
+    text: '`sudo journalctl --rotate`'
+    explanation: This starts a new journal file.
+  - id: d
+    text: A reboot of the service with `kill -HUP`
+    explanation: The setting belongs to systemd, not to the service.
+  correct_option: b
+  explanation: '`daemon-reload` makes systemd read changed unit files.'
+- id: ats152-010-04-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recover from the restart limit.
+  source_readings:
+  - sections/section-010/module-40/course-020-troubleshoot-a-failing-service.md
+  prompt: The journal says `Start request repeated too quickly`. You fixed the cause, but `systemctl restart` still fails. What do you run first?
+  options:
+  - id: a
+    text: '`sudo systemctl daemon-reload`'
+    explanation: This reads unit files; it does not clear the counter.
+  - id: b
+    text: '`sudo systemctl disable <name>`'
+    explanation: This only changes the boot setting.
+  - id: c
+    text: '`sudo journalctl --vacuum-time=1s`'
+    explanation: Deleting old log lines does not change the service.
+  - id: d
+    text: '`sudo systemctl reset-failed <name>`'
+    explanation: Correct. It clears the failed state and the start counter.
+  correct_option: d
+  explanation: After too many fast starts, `reset-failed` lets systemd start the service again.

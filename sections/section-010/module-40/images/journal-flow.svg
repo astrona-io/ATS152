@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">How log lines reach journalctl</title>
+  <desc id="desc">On the left, three sources write log lines: a service writing to its output, systemd itself, and the kernel. All of them go to systemd-journald, which stores them in the journal with the unit name, the PID, the priority and the time. On the right, journalctl reads the journal and filters it: -u for one unit, -n for the last lines, -p for a priority, --since for a time, -b for this boot and -f to follow new lines.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .line { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5b6472"/></marker></defs>
+  <text class="label" x="20" y="28">WRITE</text>
+  <text class="label" x="300" y="28">STORE</text>
+  <text class="label" x="580" y="28">READ</text>
+  <rect class="box" x="20" y="45" width="200" height="56" rx="8"/>
+  <text x="120" y="70" text-anchor="middle">a service prints a line</text>
+  <text class="code" x="120" y="90" text-anchor="middle">echo ... &gt;&amp;2</text>
+  <rect class="box" x="20" y="120" width="200" height="56" rx="8"/>
+  <text x="120" y="145" text-anchor="middle">systemd reports</text>
+  <text class="code" x="120" y="165" text-anchor="middle">Failed with result ...</text>
+  <rect class="box" x="20" y="195" width="200" height="56" rx="8"/>
+  <text x="120" y="220" text-anchor="middle">the kernel</text>
+  <text x="120" y="240" text-anchor="middle">and other programs</text>
+  <rect class="ask" x="300" y="95" width="200" height="110" rx="8"/>
+  <text class="strong" x="400" y="122" text-anchor="middle">systemd-journald</text>
+  <text x="400" y="146" text-anchor="middle">stores each line with</text>
+  <text x="400" y="166" text-anchor="middle">unit, PID, priority</text>
+  <text x="400" y="186" text-anchor="middle">and time</text>
+  <path class="line" d="M220 73 L300 125"/>
+  <path class="line" d="M220 148 H300"/>
+  <path class="line" d="M220 223 L300 175"/>
+  <path class="line" d="M500 150 H570"/>
+  <rect class="ok" x="570" y="45" width="230" height="210" rx="8"/>
+  <text class="code strong" x="590" y="72">journalctl</text>
+  <text class="code" x="590" y="100">-u NAME</text><text x="680" y="100">one unit</text>
+  <text class="code" x="590" y="124">-n 20</text><text x="680" y="124">last lines</text>
+  <text class="code" x="590" y="148">-p err</text><text x="680" y="148">priority</text>
+  <text class="code" x="590" y="172">--since</text><text x="680" y="172">from a time</text>
+  <text class="code" x="590" y="196">-b</text><text x="680" y="196">this boot</text>
+  <text class="code" x="590" y="220">-f</text><text x="680" y="220">follow new lines</text>
+  <text class="label" x="400" y="280" text-anchor="middle">reading other users' and system lines needs sudo</text>
+</svg>

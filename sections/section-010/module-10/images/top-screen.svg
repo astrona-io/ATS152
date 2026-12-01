@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">The parts of the top screen</title>
+  <desc id="desc">The top screen has a summary at the top with the load average, the task count, the CPU split and the memory. Below it is the process list, sorted by CPU with the busiest process first. Keys: P sorts by CPU, M by memory, c shows the full command, q quits. ps -eo pid,user,%cpu,comm --sort=-%cpu prints the same order once.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+  </style>
+  <rect class="ask" x="20" y="20" width="520" height="100" rx="8"/>
+  <text class="strong" x="36" y="44">Summary</text>
+  <text class="code" x="36" y="68">load average: 1.80, 3.02, 3.43</text>
+  <text class="code" x="36" y="88">Tasks: 7 total, 2 running, 5 sleeping</text>
+  <text class="code" x="36" y="108">%Cpu(s): 4.9 us, 3.3 sy, 91.8 id</text>
+  <rect class="ok" x="20" y="132" width="520" height="130" rx="8"/>
+  <text class="strong" x="36" y="156">Process list, busiest first</text>
+  <text class="code" x="36" y="182">PID  USER     S  %CPU %MEM COMMAND</text>
+  <text class="code strong" x="36" y="204"> 87  student  R  30.0  0.0 star-ma+</text>
+  <text class="code" x="36" y="226">  1  root     S   0.0  0.1 systemd</text>
+  <text class="code" x="36" y="248"> 14  root     S   0.0  0.0 systemd+</text>
+  <rect class="box" x="560" y="20" width="240" height="242" rx="8"/>
+  <text class="strong" x="580" y="44">Keys while top runs</text>
+  <text x="580" y="76"><tspan class="code strong">P</tspan>  sort by CPU</text>
+  <text x="580" y="104"><tspan class="code strong">M</tspan>  sort by memory</text>
+  <text x="580" y="132"><tspan class="code strong">c</tspan>  full command line</text>
+  <text x="580" y="160"><tspan class="code strong">u</tspan>  one user only</text>
+  <text x="580" y="188"><tspan class="code strong">q</tspan>  quit</text>
+  <text x="580" y="226">A <tspan class="code">+</tspan> means the name</text>
+  <text x="580" y="246">was cut to fit.</text>
+  <text class="label" x="20" y="292">Same order, printed once:</text>
+  <text class="code" x="210" y="292">ps -eo pid,user,%cpu,comm --sort=-%cpu</text>
+</svg>
