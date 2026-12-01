@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats152-010-01
+course_id: ATS152
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Processes
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats152-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell a program from a process.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-process-is.md
+  prompt: You start `sleep 300` in two terminals at the same time. How many processes run the program `/usr/bin/sleep`?
+  options:
+  - id: a
+    text: Two
+    explanation: Correct. Each start creates its own process with its own PID.
+  - id: b
+    text: One
+    explanation: The program file is one, but every start is a new process.
+  - id: c
+    text: None until one of them ends
+    explanation: Both run at once.
+  - id: d
+    text: It depends on the user
+    explanation: The owner does not change the count.
+  correct_option: a
+  explanation: A program is a file; each running copy of it is a separate process.
+- id: ats152-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the parent of a process.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-process-is.md
+  prompt: Which column of `ps -f` shows the PID of the process that started a process?
+  options:
+  - id: a
+    text: '`PID`'
+    explanation: PID is the process itself.
+  - id: b
+    text: '`UID`'
+    explanation: UID is the owner.
+  - id: c
+    text: '`PPID`'
+    explanation: Correct. PPID is the parent process ID.
+  - id: d
+    text: '`C`'
+    explanation: '`C` is CPU use.'
+  correct_option: c
+  explanation: 'PPID is the parent process ID: the PID of the process that started it.'
+- id: ats152-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List every process of the system.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-process-is.md
+  prompt: Plain `ps` shows only three lines, but you know the system runs services. Which command lists every process?
+  options:
+  - id: a
+    text: '`ps -f`'
+    explanation: '`-f` adds columns but still shows only your terminal.'
+  - id: b
+    text: '`echo $$`'
+    explanation: This prints the PID of your shell.
+  - id: c
+    text: '`ps -ef`'
+    explanation: Correct. `-e` selects every process; `ps aux` works too.
+  - id: d
+    text: '`ps -p 1`'
+    explanation: This shows only PID 1.
+  correct_option: c
+  explanation: '`ps -ef` (or `ps aux`) lists every process, including services without a terminal.'
+- id: ats152-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know what PID 1 is.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-process-is.md
+  prompt: On Ubuntu, which program runs as PID 1?
+  options:
+  - id: a
+    text: systemd
+    explanation: Correct. The kernel starts it first, and it starts the services.
+  - id: b
+    text: bash
+    explanation: bash is a shell that you start.
+  - id: c
+    text: the kernel
+    explanation: The kernel is not a process in this list; it starts PID 1.
+  - id: d
+    text: sshd
+    explanation: sshd is a service that systemd starts.
+  correct_option: a
+  explanation: systemd, started as `/sbin/init`, is the first process and the parent of the services.
+- id: ats152-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Sort processes in top.
+  source_readings:
+  - sections/section-010/module-10/course-020-watch-processes-with-top.md
+  prompt: '`top` runs and you want the processes that use the most memory first. Which key do you press?'
+  options:
+  - id: a
+    text: '`P`'
+    explanation: '`P` sorts by CPU.'
+  - id: b
+    text: '`c`'
+    explanation: '`c` shows the full command line.'
+  - id: c
+    text: '`q`'
+    explanation: '`q` quits top.'
+  - id: d
+    text: '`M`'
+    explanation: Correct. `M` sorts by `%MEM`.
+  correct_option: d
+  explanation: In `top`, `M` sorts by memory and `P` sorts by CPU.
+- id: ats152-010-01-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find the busiest process with ps.
+  source_readings:
+  - sections/section-010/module-10/course-020-watch-processes-with-top.md
+  prompt: Which command prints the process that uses the most CPU on the first line after the header?
+  options:
+  - id: a
+    text: '`ps -eo pid,user,%cpu,comm --sort=%cpu`'
+    explanation: Without `-` the busiest process comes last.
+  - id: b
+    text: '`ps -eo pid,user,%cpu,comm --sort=-%cpu`'
+    explanation: Correct. The `-` sorts from largest to smallest.
+  - id: c
+    text: '`ps -f --sort=pid`'
+    explanation: This sorts by PID, not by CPU.
+  - id: d
+    text: '`ps -u student`'
+    explanation: This shows only one user, in no CPU order.
+  correct_option: b
+  explanation: '`--sort=-%cpu` sorts by CPU, largest first.'
+- id: ats152-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a cut name in top.
+  source_readings:
+  - sections/section-010/module-10/course-020-watch-processes-with-top.md
+  prompt: '`top` shows two busy processes, both named `beacon-+`. How do you see their full names?'
+  options:
+  - id: a
+    text: Press `M` in top.
+    explanation: '`M` only changes the order.'
+  - id: b
+    text: Press `c` in top, or run `ps -eo pid,comm`.
+    explanation: Correct. Both show the name without cutting it.
+  - id: c
+    text: Run `top` as root.
+    explanation: The column width is the same for root.
+  - id: d
+    text: Wait for the next update.
+    explanation: The name stays cut.
+  correct_option: b
+  explanation: '`top` cuts long names with `+`; `c` or `ps` shows them in full.'

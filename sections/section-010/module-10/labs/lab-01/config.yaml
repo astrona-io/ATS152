@@ -1,0 +1,57 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-152-lab-010-01-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM. The image reference below is the only place to
+  # change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: top-pid
+    description: "top-pid.txt holds the PID of the process that uses the most CPU"
+    type: file
+    source: vm/validate-top-pid.sh
+    points: 1
+  - name: top-command
+    description: "top-command.txt holds the full command name of that process"
+    type: file
+    source: vm/validate-top-command.sh
+    points: 1
+  - name: top-user
+    description: "top-user.txt holds the user that process runs as"
+    type: file
+    source: vm/validate-top-user.sh
+    points: 1

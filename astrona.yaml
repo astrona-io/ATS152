@@ -1,0 +1,219 @@
+# Course manifest for ATS152 - Linux Fundamentals: Processes And Services (ATP028).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to the Ubuntu manual pages.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS152
+  title: 'Linux Fundamentals: Processes And Services'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for Processes And Services, the fifth
+    domain of Linux Fundamentals: processes, signals, systemd services and the journal.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Processes And Services
+  description: 'Beginner reading, labs and knowledge checks for Processes And Services, the fifth
+    domain of Linux Fundamentals: processes, signals, systemd services and the journal.'
+  status: alpha
+  content:
+  - type: reading
+    title: Processes And Services
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Processes
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: What A Process Is
+    path: sections/section-010/module-10/course-010-what-a-process-is.md
+  - type: reading
+    title: Watch Processes With top
+    path: sections/section-010/module-10/course-020-watch-processes-with-top.md
+  - type: reading
+    title: Find The Process That Uses The Most CPU — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Find The Process That Uses The Most CPU
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: processes
+    task_kind: investigate
+    learning_goals:
+    - Find the process that uses the most CPU, its PID and its owner, with ps or top.
+    tags:
+    - linux
+    - processes
+    - ps
+    - top
+    resources:
+    - name: ps
+      url: https://manpages.ubuntu.com/manpages/noble/man1/ps.1.html
+    - name: top
+      url: https://manpages.ubuntu.com/manpages/noble/man1/top.1.html
+  - type: reading
+    title: Find The Process That Uses The Most CPU — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Processes'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Signals
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Signals And kill
+    path: sections/section-010/module-20/course-010-signals-and-kill.md
+  - type: reading
+    title: Find And Signal By Name
+    path: sections/section-010/module-20/course-020-find-and-signal-by-name.md
+  - type: reading
+    title: Reload, Stop And Force-Stop Processes With Signals — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Reload, Stop And Force-Stop Processes With Signals
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 10m
+    topic: signals
+    task_kind: operate
+    learning_goals:
+    - Reload one process with SIGHUP, stop another cleanly with SIGTERM and force a third with SIGKILL.
+    tags:
+    - linux
+    - signals
+    - kill
+    - pkill
+    resources:
+    - name: kill
+      url: https://manpages.ubuntu.com/manpages/noble/man1/kill.1.html
+    - name: pgrep
+      url: https://manpages.ubuntu.com/manpages/noble/man1/pgrep.1.html
+    - name: signal
+      url: https://manpages.ubuntu.com/manpages/noble/man7/signal.7.html
+  - type: reading
+    title: Reload, Stop And Force-Stop Processes With Signals — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Signals'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Services With systemd
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Units And systemctl status
+    path: sections/section-010/module-30/course-010-units-and-systemctl-status.md
+  - type: reading
+    title: Start, Stop And Enable Services
+    path: sections/section-010/module-30/course-020-start-stop-and-enable-services.md
+  - type: reading
+    title: Enable A Web Server — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Enable A Web Server
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: systemd
+    task_kind: build
+    learning_goals:
+    - Start and enable a web server with systemctl, and stop and disable the service it replaces.
+    tags:
+    - linux
+    - systemd
+    - systemctl
+    - nginx
+    resources:
+    - name: systemctl
+      url: https://manpages.ubuntu.com/manpages/noble/man1/systemctl.1.html
+  - type: reading
+    title: Enable A Web Server — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Services With systemd'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Logs With journalctl
+    path: sections/section-010/module-40/course-000.md
+  - type: reading
+    title: Read The Journal
+    path: sections/section-010/module-40/course-010-read-the-journal.md
+  - type: reading
+    title: Troubleshoot A Failing Service
+    path: sections/section-010/module-40/course-020-troubleshoot-a-failing-service.md
+  - type: reading
+    title: Fix A Failing Service — Task
+    path: sections/section-010/module-40/labs/lab-01/question.md
+  - type: lab
+    title: Fix A Failing Service
+    path: sections/section-010/module-40/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 10m
+    topic: journalctl
+    task_kind: troubleshoot
+    learning_goals:
+    - Find why a service fails in the journal, fix it, and make systemd restart it when it fails.
+    tags:
+    - linux
+    - journalctl
+    - systemd
+    - troubleshooting
+    resources:
+    - name: journalctl
+      url: https://manpages.ubuntu.com/manpages/noble/man1/journalctl.1.html
+    - name: systemd.service
+      url: https://manpages.ubuntu.com/manpages/noble/man5/systemd.service.5.html
+    - name: systemctl
+      url: https://manpages.ubuntu.com/manpages/noble/man1/systemctl.1.html
+  - type: reading
+    title: Fix A Failing Service — Solution
+    path: sections/section-010/module-40/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-40/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Logs With journalctl'
+    path: sections/section-010/module-40/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 16
+    pass_score: 70

@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats152-010-03
+course_id: ATS152
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Services With systemd
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats152-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell active from enabled.
+  source_readings:
+  - sections/section-010/module-30/course-010-units-and-systemctl-status.md
+  prompt: '`systemctl status nginx` shows `disabled` and `Active: active (running)`. What happens after a reboot?'
+  options:
+  - id: a
+    text: nginx does not run until someone starts it
+    explanation: Correct. Disabled means systemd does not start it at boot.
+  - id: b
+    text: nginx runs, because it runs now
+    explanation: Active is about now only.
+  - id: c
+    text: nginx runs, because the preset is enabled
+    explanation: The preset is only the default for new packages.
+  - id: d
+    text: The machine does not boot
+    explanation: A disabled service does not stop the boot.
+  correct_option: a
+  explanation: Active is about now; enabled is about boot.
+- id: ats152-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the unit file of a service.
+  source_readings:
+  - sections/section-010/module-30/course-010-units-and-systemctl-status.md
+  prompt: Which command prints the unit file of `nginx` and its path?
+  options:
+  - id: a
+    text: '`systemctl is-enabled nginx`'
+    explanation: This prints one word.
+  - id: b
+    text: '`cat nginx.service`'
+    explanation: This looks in the current folder only.
+  - id: c
+    text: '`systemctl cat nginx`'
+    explanation: Correct. The first line is the path.
+  - id: d
+    text: '`systemctl list-units nginx`'
+    explanation: This lists the unit, not its file.
+  correct_option: c
+  explanation: '`systemctl cat` prints the unit file with its path.'
+- id: ats152-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know where your own unit files go.
+  source_readings:
+  - sections/section-010/module-30/course-010-units-and-systemctl-status.md
+  prompt: You write a new unit file for your own service. Where does it go?
+  options:
+  - id: a
+    text: '`/usr/lib/systemd/system/`'
+    explanation: This is for package files; updates replace them.
+  - id: b
+    text: '`/home/student/`'
+    explanation: systemd does not read system units from home folders.
+  - id: c
+    text: '`/etc/systemd/system/`'
+    explanation: Correct. It also wins over a package file of the same name.
+  - id: d
+    text: '`/var/log/`'
+    explanation: This folder holds logs.
+  correct_option: c
+  explanation: Local unit files go in `/etc/systemd/system/`.
+- id: ats152-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Start and enable a service in one command.
+  source_readings:
+  - sections/section-010/module-30/course-020-start-stop-and-enable-services.md
+  prompt: Which command starts `nginx` now and also at every boot?
+  options:
+  - id: a
+    text: '`sudo systemctl enable --now nginx`'
+    explanation: Correct. `--now` adds the start.
+  - id: b
+    text: '`sudo systemctl enable nginx`'
+    explanation: This only prepares the next boot.
+  - id: c
+    text: '`sudo systemctl start nginx`'
+    explanation: This only starts it now.
+  - id: d
+    text: '`sudo systemctl restart nginx`'
+    explanation: Restart does not change the boot setting.
+  correct_option: a
+  explanation: '`enable --now` enables and starts.'
+- id: ats152-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know what enable changes on disk.
+  source_readings:
+  - sections/section-010/module-30/course-020-start-stop-and-enable-services.md
+  prompt: What does `systemctl enable nginx` create?
+  options:
+  - id: a
+    text: A copy of the unit file in `/usr/lib/systemd/system/`
+    explanation: enable does not copy unit files.
+  - id: b
+    text: A new process with a new PID
+    explanation: enable without `--now` starts nothing.
+  - id: c
+    text: A line in `/etc/fstab`
+    explanation: '`/etc/fstab` lists file systems.'
+  - id: d
+    text: A link in `/etc/systemd/system/multi-user.target.wants/`
+    explanation: Correct. It comes from `WantedBy=multi-user.target`.
+  correct_option: d
+  explanation: enable reads `[Install]` and creates a symbolic link in the wants folder of the target.
+- id: ats152-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose reload or restart.
+  source_readings:
+  - sections/section-010/module-30/course-020-start-stop-and-enable-services.md
+  prompt: You changed the nginx settings and do not want to break open connections. Which command fits?
+  options:
+  - id: a
+    text: '`sudo systemctl restart nginx`'
+    explanation: Restart stops the service, so connections break.
+  - id: b
+    text: '`sudo systemctl reload nginx`'
+    explanation: Correct. The running service reads its settings again.
+  - id: c
+    text: '`sudo systemctl enable nginx`'
+    explanation: This changes the boot setting only.
+  - id: d
+    text: '`sudo systemctl daemon-reload`'
+    explanation: This makes systemd read unit files again, not nginx settings.
+  correct_option: b
+  explanation: reload runs `ExecReload=`; the service keeps running.
+- id: ats152-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Stop a service for good.
+  source_readings:
+  - sections/section-010/module-30/course-020-start-stop-and-enable-services.md
+  prompt: An old service must stop now and not come back after a reboot. Which command does both?
+  options:
+  - id: a
+    text: '`sudo systemctl stop old-beacon`'
+    explanation: It comes back at the next boot.
+  - id: b
+    text: '`sudo systemctl disable --now old-beacon`'
+    explanation: Correct. It removes the link and stops the service.
+  - id: c
+    text: '`sudo systemctl disable old-beacon`'
+    explanation: It keeps running until the next boot.
+  - id: d
+    text: '`sudo kill -KILL old-beacon`'
+    explanation: '`kill` takes PIDs, and this does not change the boot setting.'
+  correct_option: b
+  explanation: '`disable --now` disables and stops.'

@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats152-010-02
+course_id: ATS152
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Signals
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats152-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know the default signal of kill.
+  source_readings:
+  - sections/section-010/module-20/course-010-signals-and-kill.md
+  prompt: Which signal does `kill 4120` send?
+  options:
+  - id: a
+    text: SIGTERM (15)
+    explanation: Correct. Without a signal, `kill` sends SIGTERM.
+  - id: b
+    text: SIGKILL (9)
+    explanation: You have to ask for SIGKILL with `-KILL` or `-9`.
+  - id: c
+    text: SIGHUP (1)
+    explanation: You have to ask for SIGHUP with `-HUP`.
+  - id: d
+    text: SIGINT (2)
+    explanation: SIGINT is what Ctrl+C sends.
+  correct_option: a
+  explanation: '`kill <PID>` sends SIGTERM, which asks the process to stop.'
+- id: ats152-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know which signal cannot be caught.
+  source_readings:
+  - sections/section-010/module-20/course-010-signals-and-kill.md
+  prompt: A program catches SIGTERM and keeps running. Which signal stops it for sure?
+  options:
+  - id: a
+    text: SIGTERM again
+    explanation: The program catches it again.
+  - id: b
+    text: SIGHUP
+    explanation: A program can catch SIGHUP too.
+  - id: c
+    text: SIGKILL
+    explanation: Correct. The kernel ends the process; the program cannot catch it.
+  - id: d
+    text: SIGINT
+    explanation: A program can catch SIGINT too.
+  correct_option: c
+  explanation: SIGKILL (and SIGSTOP) cannot be caught or ignored.
+- id: ats152-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know what Ctrl+C sends.
+  source_readings:
+  - sections/section-010/module-20/course-010-signals-and-kill.md
+  prompt: You press Ctrl+C while `sleep 300` runs in front of the terminal. Which signal does it get?
+  options:
+  - id: a
+    text: SIGKILL
+    explanation: Ctrl+C sends a signal that can be caught.
+  - id: b
+    text: SIGHUP
+    explanation: SIGHUP means hang up.
+  - id: c
+    text: SIGINT
+    explanation: Correct. Ctrl+C sends SIGINT, interrupt.
+  - id: d
+    text: SIGTERM
+    explanation: SIGTERM is the default of `kill`.
+  correct_option: c
+  explanation: Ctrl+C sends SIGINT to the program in front of the terminal.
+- id: ats152-010-02-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose SIGTERM before SIGKILL.
+  source_readings:
+  - sections/section-010/module-20/course-010-signals-and-kill.md
+  prompt: A database process has to stop. What is the right order?
+  options:
+  - id: a
+    text: SIGTERM, wait a few seconds, then SIGKILL only if it still runs
+    explanation: Correct. SIGTERM lets it finish its writes.
+  - id: b
+    text: SIGKILL at once, because it always works
+    explanation: SIGKILL gives no chance to clean up and can leave broken files.
+  - id: c
+    text: SIGHUP, then SIGINT
+    explanation: SIGHUP often means reload, not stop.
+  - id: d
+    text: SIGKILL, then SIGTERM
+    explanation: After SIGKILL the process is already gone.
+  correct_option: a
+  explanation: Ask with SIGTERM first; force with SIGKILL only when needed.
+- id: ats152-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know who may signal a process.
+  source_readings:
+  - sections/section-010/module-20/course-010-signals-and-kill.md
+  prompt: As `student`, you run `kill 1`. What happens?
+  options:
+  - id: a
+    text: systemd stops and the machine shuts down
+    explanation: student is not allowed to signal PID 1.
+  - id: b
+    text: systemd reloads its settings
+    explanation: '`kill` sends SIGTERM, and it is refused anyway.'
+  - id: c
+    text: Nothing is printed and the signal is queued
+    explanation: The signal is refused with an error.
+  - id: d
+    text: '`Operation not permitted`; PID 1 belongs to root'
+    explanation: Correct. A normal user signals only their own processes.
+  correct_option: d
+  explanation: Only root can signal processes of other users.
+- id: ats152-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Match an exact process name.
+  source_readings:
+  - sections/section-010/module-20/course-020-find-and-signal-by-name.md
+  prompt: You want to stop every process named exactly `relay`, but not `relay-monitor`. Which command fits?
+  options:
+  - id: a
+    text: '`pkill relay`'
+    explanation: This also matches `relay-monitor`.
+  - id: b
+    text: '`pkill -x relay`'
+    explanation: Correct. `-x` matches the whole name only.
+  - id: c
+    text: '`pkill -f relay`'
+    explanation: '`-f` matches anywhere in the command line, even wider.'
+  - id: d
+    text: '`kill relay`'
+    explanation: '`kill` takes PIDs or job numbers, not names.'
+  correct_option: b
+  explanation: '`-x` makes `pgrep` and `pkill` match the exact name.'
+- id: ats152-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Reload a service with SIGHUP.
+  source_readings:
+  - sections/section-010/module-20/course-020-find-and-signal-by-name.md
+  prompt: A service reloads its settings on SIGHUP. Which command reloads it and keeps it running?
+  options:
+  - id: a
+    text: '`kill -KILL $(pgrep -x <name>)`'
+    explanation: SIGKILL ends it.
+  - id: b
+    text: '`kill -HUP $(pgrep -x <name>)`'
+    explanation: Correct. The service catches SIGHUP and keeps its PID.
+  - id: c
+    text: '`pkill -x <name>`'
+    explanation: This sends SIGTERM, which stops it.
+  - id: d
+    text: '`pgrep -x <name>`'
+    explanation: '`pgrep` only finds; it sends nothing.'
+  correct_option: b
+  explanation: A service that catches SIGHUP reads its settings again and keeps running.

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">Every process has a parent</title>
+  <desc id="desc">A tree. systemd with PID 1 is at the top. Its children are systemd-journald, dbus-daemon and the terminal login. The login starts sh with PID 106, sh starts bash with PID 107, and bash starts sleep 300 with PID 116 and ps -f with PID 117. Each child stores the PID of its parent as its PPID.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .line { stroke: #5b6472; stroke-width: 1.5; fill: none; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+  </style>
+  <rect class="ok" x="320" y="16" width="180" height="48" rx="8"/>
+  <text class="code strong" x="410" y="38" text-anchor="middle">systemd</text>
+  <text x="410" y="56" text-anchor="middle">PID 1, PPID 0</text>
+  <path class="line" d="M410 64 V84 M140 84 H680 M140 84 V100 M410 84 V100 M680 84 V100"/>
+  <rect class="box" x="50" y="100" width="180" height="40" rx="8"/>
+  <text class="code" x="140" y="125" text-anchor="middle">systemd-journald</text>
+  <rect class="box" x="320" y="100" width="180" height="40" rx="8"/>
+  <text class="code" x="410" y="125" text-anchor="middle">dbus-daemon</text>
+  <rect class="box" x="590" y="100" width="180" height="40" rx="8"/>
+  <text x="680" y="125" text-anchor="middle">terminal login</text>
+  <path class="line" d="M680 140 V160"/>
+  <rect class="ask" x="590" y="160" width="180" height="40" rx="8"/>
+  <text class="code" x="680" y="185" text-anchor="middle">sh  PID 106</text>
+  <path class="line" d="M680 200 V220"/>
+  <rect class="ask" x="590" y="220" width="180" height="40" rx="8"/>
+  <text class="code" x="680" y="245" text-anchor="middle">bash  PID 107</text>
+  <path class="line" d="M590 240 H510 V275 M510 275 H480 M510 275 V300"/>
+  <rect class="box" x="300" y="260" width="180" height="32" rx="8"/>
+  <text class="code" x="390" y="281" text-anchor="middle">sleep 300  PID 116</text>
+  <rect class="box" x="420" y="296" width="180" height="30" rx="8"/>
+  <text class="code" x="510" y="316" text-anchor="middle">ps -f  PID 117</text>
+  <text class="label" x="20" y="210">Each child stores its</text>
+  <text class="label" x="20" y="228">parent's PID as its PPID.</text>
+  <text class="label" x="20" y="252">The PID numbers differ</text>
+  <text class="label" x="20" y="270">on every machine.</text>
+</svg>
