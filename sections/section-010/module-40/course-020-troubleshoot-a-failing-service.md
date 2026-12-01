@@ -211,7 +211,7 @@ sudo systemctl restart orbit-sync
 > **Fedora/RHEL:** the steps and commands are the same. To change a unit that a package installed, do not edit the file in `/usr/lib/systemd/system/` on either system; `sudo systemctl edit <name>` writes your changes to a separate file in `/etc/systemd/system/<name>.service.d/` and runs `daemon-reload` for you.
 
 > [!TIP]
-> **Why this matters for cloud native:** a Kubernetes node is debugged the same way: `systemctl status kubelet`, then `journalctl -u kubelet`, fix the cause, restart. `Restart=on-failure` is how systemd keeps the kubelet running, and the limit on fast restarts is the same idea as `CrashLoopBackOff` for a pod: restarting a program with a broken setting does not help.
+> **Why this matters for Cloud Native:** a Kubernetes node is debugged the same way: `systemctl status kubelet`, then `journalctl -u kubelet`, fix the cause, restart. `Restart=on-failure` is how systemd keeps the kubelet running, and the limit on fast restarts is the same idea as `CrashLoopBackOff` for a pod: restarting a program with a broken setting does not help.
 
 You can now find a failed service, read why it failed, fix the cause and start it again, and make systemd restart a service that crashes.
 

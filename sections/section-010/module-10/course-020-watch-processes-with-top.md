@@ -110,7 +110,7 @@ Your VM has 2 cores, so `nproc` prints `2`. A load average near the number of co
 These commands only read information, so there is nothing to undo. `star-mapper` keeps running in the playground; you learn how to stop a process with a signal in the next module.
 
 > [!TIP]
-> **Why this matters for cloud native:** Kubernetes measures CPU in cores and memory in bytes, the same way `top` does. A container that keeps a core busy shows up on the node as a process near 100% CPU, and `kubectl top` reports the same kind of numbers as `top`.
+> **Why this matters for Cloud Native:** Kubernetes measures CPU in cores and memory in bytes, the same way `top` does. A container that keeps a core busy shows up on the node as a process near 100% CPU, and `kubectl top` reports the same kind of numbers as `top`.
 
 You can now watch processes live with `top`, sort them with `P` and `M`, and print a sorted list with `ps --sort=-%cpu` that you can copy from.
 

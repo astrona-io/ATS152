@@ -140,7 +140,7 @@ systemctl list-units --type=service --state=running
 > **Fedora/RHEL:** systemd and `systemctl` work the same. Package unit files are in `/usr/lib/systemd/system/` there too. A difference: Fedora installs new services disabled and stopped, while Ubuntu usually starts and enables a service when you install its package.
 
 > [!TIP]
-> **Why this matters for cloud native:** on every Kubernetes node, the `kubelet` and the container runtime (such as `containerd`) run as systemd services. When a node is `NotReady`, `systemctl status kubelet` is one of the first commands an administrator runs.
+> **Why this matters for Cloud Native:** on every Kubernetes node, the `kubelet` and the container runtime (such as `containerd`) run as systemd services. When a node is `NotReady`, `systemctl status kubelet` is one of the first commands an administrator runs.
 
 You can now read whether a service is active and enabled, find its unit file, and list the services of a machine.
 

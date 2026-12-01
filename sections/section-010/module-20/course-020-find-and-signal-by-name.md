@@ -104,7 +104,7 @@ Many systems also have `killall <name>`, from the `psmisc` package, which signal
 > **Fedora/RHEL:** `pgrep` and `pkill` come from `procps-ng` and take the same options.
 
 > [!TIP]
-> **Why this matters for cloud native:** a container's main process runs as PID 1 inside the container. The kernel gives PID 1 special treatment: signals it does not catch are ignored. A program that never handles SIGTERM then does not stop until Kubernetes sends SIGKILL after the grace period. That is why container images often start a small init program, such as `tini`, as PID 1.
+> **Why this matters for Cloud Native:** a container's main process runs as PID 1 inside the container. The kernel gives PID 1 special treatment: signals it does not catch are ignored. A program that never handles SIGTERM then does not stop until Kubernetes sends SIGKILL after the grace period. That is why container images often start a small init program, such as `tini`, as PID 1.
 
 You can now find processes by name with `pgrep` and signal them by name with `pkill`, and you have seen a program that reloads on SIGHUP.
 

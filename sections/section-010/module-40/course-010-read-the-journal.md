@@ -136,7 +136,7 @@ Reading the journal changes nothing, so there is nothing to undo.
 > **Fedora/RHEL:** `journalctl` and its options are the same. The group that may read the whole journal is `wheel` for administrators, besides `systemd-journal`; Ubuntu uses `adm`. When the folder `/var/log/journal` does not exist, the journal is kept only in memory and `-b -1` shows nothing after a reboot; some RHEL releases ship that way.
 
 > [!TIP]
-> **Why this matters for cloud native:** on a Kubernetes node, the kubelet and the container runtime are systemd services. When a node shows `NotReady`, `sudo journalctl -u kubelet -n 50` is one of the first commands to run. Inside the cluster, `kubectl logs` does the same job for a container: it shows what the program printed.
+> **Why this matters for Cloud Native:** on a Kubernetes node, the kubelet and the container runtime are systemd services. When a node shows `NotReady`, `sudo journalctl -u kubelet -n 50` is one of the first commands to run. Inside the cluster, `kubectl logs` does the same job for a container: it shows what the program printed.
 
 You can now read the lines of one service with `journalctl -u`, and narrow them down by count, time, boot and priority.
 

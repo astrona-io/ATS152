@@ -106,7 +106,7 @@ Both `sleep` processes are gone, so there is nothing to undo.
 > **Fedora/RHEL:** signals, `kill` and `kill -l` are the same on every Linux distribution, because they come from the kernel and from `bash`.
 
 > [!TIP]
-> **Why this matters for cloud native:** when Kubernetes stops a pod, it sends SIGTERM to the main process of each container, waits for the grace period (30 seconds by default), and then sends SIGKILL. A program that handles SIGTERM shuts down cleanly; one that ignores it is killed hard. `docker stop` and `podman stop` work the same way.
+> **Why this matters for Cloud Native:** when Kubernetes stops a pod, it sends SIGTERM to the main process of each container, waits for the grace period (30 seconds by default), and then sends SIGKILL. A program that handles SIGTERM shuts down cleanly; one that ignores it is killed hard. `docker stop` and `podman stop` work the same way.
 
 You can now name the common signals and send them with `kill`. SIGTERM asks a process to stop, SIGKILL forces it, SIGINT is Ctrl+C and SIGHUP often means "reload".
 

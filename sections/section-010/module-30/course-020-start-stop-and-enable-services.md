@@ -141,7 +141,7 @@ sudo systemctl disable --now nginx
 > **Fedora/RHEL:** the commands are the same. Fedora has no `systemd-sysv-install` lines, so `enable` prints only the `Created symlink` line. The web server package is also `nginx`, but Fedora uses the folder `/usr/share/nginx/html` for the home page.
 
 > [!TIP]
-> **Why this matters for cloud native:** when you set up a Kubernetes node by hand, one step is `sudo systemctl enable --now kubelet`, and the container runtime gets the same treatment. Inside Kubernetes, the cluster does this job for your containers: it starts them, restarts them when they fail, and starts them again after a node reboots.
+> **Why this matters for Cloud Native:** when you set up a Kubernetes node by hand, one step is `sudo systemctl enable --now kubelet`, and the container runtime gets the same treatment. Inside Kubernetes, the cluster does this job for your containers: it starts them, restarts them when they fail, and starts them again after a node reboots.
 
 You can now start, stop, restart and reload a service, and decide with `enable` and `disable` whether it starts at boot. `--now` does both in one command.
 

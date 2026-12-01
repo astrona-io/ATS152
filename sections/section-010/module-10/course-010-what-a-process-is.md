@@ -111,7 +111,7 @@ You also meet the other common form, `ps aux`. It shows the same processes with 
 These commands only read information. The one process you started, `sleep 300`, is already stopped.
 
 > [!TIP]
-> **Why this matters for cloud native:** a container is a group of normal Linux processes that the kernel keeps apart from the rest. Inside a container, the main program often runs as PID 1. On the node, the same processes show up in `ps -ef` with other PIDs.
+> **Why this matters for Cloud Native:** a container is a group of normal Linux processes that the kernel keeps apart from the rest. Inside a container, the main program often runs as PID 1. On the node, the same processes show up in `ps -ef` with other PIDs.
 
 You now know that a process is a running copy of a program, with a PID, a parent and an owner. `ps` lists the processes of your terminal, `ps -f` adds the parent and the owner, and `ps -ef` or `ps aux` lists every process of the system.
 
