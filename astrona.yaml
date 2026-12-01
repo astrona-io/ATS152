@@ -60,7 +60,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: processes
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Find the process that uses the most CPU, its PID and its owner, with ps or top.
     tags:
@@ -102,7 +102,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 10m
     topic: signals
-    task_kind: operate
+    task_kind: build
     learning_goals:
     - Reload one process with SIGHUP, stop another cleanly with SIGTERM and force a third with SIGKILL.
     tags:
@@ -186,7 +186,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 10m
     topic: journalctl
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Find why a service fails in the journal, fix it, and make systemd restart it when it fails.
     tags:
